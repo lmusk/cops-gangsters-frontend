@@ -45,7 +45,7 @@ export default function Trade() {
                             <p className='text-[#b9b9b9] font-bold'>Your Investment</p>
                             <p className='font-bold text-xl md:text-3xl'><span className='text-xl font-bold'>$</span>{selectedBetAmount}</p>
                             <p className='text-[#b4b4b4] font-bold'>Potential Return</p>
-                            <p className='font-bold text-xl md:text-3xl'><span className='text-xl font-bold'>$</span>{!context?.totalAmounts || context.totalAmounts.totalCopsAmount === 0 ? 0 : context?.totalAmounts.totalBetAmount / context?.totalAmounts.totalCopsAmount * 95 / 100}</p>
+                            <p className='font-bold text-xl md:text-3xl'><span className='text-xl font-bold'>$</span>{!context?.totalAmounts || context.totalAmounts.totalCopsAmount === 0 ? 0 : context.totalAmounts.totalBetAmount * 95 / 100}</p>
                         </div>
                         <div className='absolute top-[50px] md:top-[10px] z-10 bg-[#8f8f8f85] rounded-full left-1/2 -translate-x-1/2'>
                             <Timer />
@@ -54,7 +54,7 @@ export default function Trade() {
                             <p className='text-[#b9b9b9] font-bold'>Your Investment</p>
                             <p className='font-bold text-xl md:text-3xl'><span className='text-xl font-bold'>$</span>{selectedBetAmount}</p>
                             <p className='text-[#b4b4b4] font-bold'>Potential Return</p>
-                            <p className='font-bold text-xl md:text-3xl'><span className='text-xl font-bold'>$</span>{!context?.totalAmounts || context.totalAmounts.totalGangAmount === 0 ? 0 : context?.totalAmounts.totalBetAmount / context?.totalAmounts.totalGangAmount * 95 / 100}</p>
+                            <p className='font-bold text-xl md:text-3xl'><span className='text-xl font-bold'>$</span>{!context?.totalAmounts || context.totalAmounts.totalGangAmount === 0 ? 0 : context.totalAmounts.totalBetAmount * 95 / 100}</p>
                         </div>
                     </div>
                     <div className='relative h-full bg-[#F5F5F5]'>
@@ -78,7 +78,7 @@ export default function Trade() {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="w-full h-full relative pb-20 sm:pb-28 md:border-t md:border-black`">
+                                <div className="w-full h-full relative pb-20 sm:pb-28 md:border-black md:border-t">
                                     <div className={`flex flex-wrap w-full md:h-full overflow-y-auto ${userHidden ? 'w-0' : 'h-[50px]'}`}>
                                         {
                                             context?.copsUsers.map((user: BettedUserProps, index: number) => (
