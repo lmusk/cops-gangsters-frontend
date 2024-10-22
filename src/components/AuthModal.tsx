@@ -2,6 +2,7 @@ import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/re
 import { useState } from 'react';
 
 export const AuthModal = ({ openModal, toggleModal }: { openModal: boolean, toggleModal: () => void }) => {
+    console.log(openModal);
     const [userName, setUserName] = useState<string>("");
     const [phoneNumber, setPhoneNumber] = useState<string>("");
     const [email, setEmail] = useState<string>("");

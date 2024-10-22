@@ -7,6 +7,7 @@ type GameContext = {
     userName: string
     authorized: boolean
     setWalletAddress: (walletAddress: string) => void
+    setAuthorized: (state: boolean) => void
 }
 
 type AuthProviderProps = {

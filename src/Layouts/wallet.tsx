@@ -27,13 +27,13 @@ export const Wallet = () => {
 
         if (walletAddress) {
             setWalletAddress('');
+            context?.setWalletAddress('');
         } else {
             if (solana) {
                 const response = await solana.connect();
                 setWalletAddress(response.publicKey.toString());
             }
         }
-
     };
 
     useEffect(() => {

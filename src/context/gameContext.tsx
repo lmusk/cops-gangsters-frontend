@@ -108,7 +108,6 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
     const getUserInfomation = async () => {
         const response = await getUserInfo(walletAddress);
-        console.log(response);
         if (response.status) {
             setAuthorized(true);
             setUserName(response.data.user_name);
@@ -118,7 +117,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     return (
-        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, authorized, setWalletAddress }}>
+        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, authorized, setWalletAddress, setAuthorized }}>
             {children}
         </GameContext.Provider>
     )

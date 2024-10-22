@@ -8,14 +8,9 @@ import { AuthModal } from '../../components/AuthModal';
 
 export default function Trade() {
     const context = useContext(GameContext);
-    const [openModal, setOpenModal] = useState<boolean>(!context?.authorized || false);
     const toggleModal = () => {
-        setOpenModal(!openModal);
+        context?.setAuthorized(!context.authorized);
     };
-    useEffect(() => {
-        console.log(openModal, "openModal");
-        setOpenModal(!context?.authorized);
-    }, [context?.authorized])
 
     const [selectedBetAmount, setSelectedBetAmount] = useState<number>(5);
     useEffect(() => {
@@ -152,7 +147,7 @@ export default function Trade() {
                     </div>
                 </div>
             </div>
-            <AuthModal openModal={openModal} toggleModal={toggleModal} />
+            <AuthModal openModal={!context?.authorized || false} toggleModal={toggleModal} />
         </div>
     )
 }
