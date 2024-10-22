@@ -10,7 +10,8 @@ export const GameContext = createContext<GameContext | undefined>(undefined);
 
 export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const [isConnected, setIsConnected] = useState(socket.connected);
-    const [authorized, setAuthorized] = useState<boolean>(true);
+    const [openModal, setOpenModal] = useState<boolean>(true);
+    const [authorized, setAuthorized] = useState(false);
     const [walletAddress, setWalletAddress] = useState<string>("");
     const [userName, setUserName] = useState("");
     const [timeController, setTimeController] = useState<TimeControllerProps>({
@@ -113,11 +114,12 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
             setUserName(response.data.user_name);
         } else {
             setAuthorized(false);
+            setOpenModal(true);
         }
     }
 
     return (
-        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, authorized, setWalletAddress, setAuthorized }}>
+        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, openModal, authorized, setAuthorized, setWalletAddress, setOpenModal }}>
             {children}
         </GameContext.Provider>
     )

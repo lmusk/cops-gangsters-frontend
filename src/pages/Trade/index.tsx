@@ -9,7 +9,7 @@ import { AuthModal } from '../../components/AuthModal';
 export default function Trade() {
     const context = useContext(GameContext);
     const toggleModal = () => {
-        context?.setAuthorized(!context.authorized);
+        context?.setOpenModal(!context.openModal);
     };
 
     const [selectedBetAmount, setSelectedBetAmount] = useState<number>(5);
@@ -22,13 +22,17 @@ export default function Trade() {
     }, []);
 
     const placeBet = (choice: boolean) => {
-        if (context?.timeController.canBet) {
-            socket.emit('place_bet', {
-                wallet_address: context.walletAddress,
-                user_name: context.userName,
-                choice,
-                bet_amount: selectedBetAmount
-            });
+        if (context?.authorized) {
+            if (context?.timeController.canBet) {
+                socket.emit('place_bet', {
+                    wallet_address: context.walletAddress,
+                    user_name: context.userName,
+                    choice,
+                    bet_amount: selectedBetAmount
+                });
+            }
+        } else {
+            context?.setOpenModal(true);
         }
     }
 
@@ -147,7 +151,7 @@ export default function Trade() {
                     </div>
                 </div>
             </div>
-            <AuthModal openModal={!context?.authorized || false} toggleModal={toggleModal} />
+            <AuthModal openModal={context?.openModal || false} toggleModal={toggleModal} />
         </div>
     )
 }

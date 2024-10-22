@@ -26,8 +26,12 @@ export const Wallet = () => {
         const { solana }: any = window;
 
         if (walletAddress) {
-            setWalletAddress('');
-            context?.setWalletAddress('');
+            if (context?.authorized) {
+                setWalletAddress('');
+                context?.setWalletAddress('');
+            } else {
+                context?.setOpenModal(true);
+            }
         } else {
             if (solana) {
                 const response = await solana.connect();
@@ -49,6 +53,6 @@ export const Wallet = () => {
         return () => window.removeEventListener('load', onLoad);
     }, []);
     return (
-        <button className='wallet-btn' onClick={connectWallet} >{walletAddress !== '' ? `${walletAddress.slice(0, 4)}...${walletAddress.slice(-4)}` : 'Connect'}</button>
+        <button className='wallet-btn' onClick={connectWallet} >{walletAddress !== '' ? context?.authorized ? `${walletAddress.slice(0, 4)}...${walletAddress.slice(-4)}` : 'Registration' : 'Connect'}</button>
     )
 }

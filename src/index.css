@@ -15,3 +15,7 @@ body {
     background-color: white;
     font-family: Barlow,sans-serif;
 }
+
+.PhoneInputInput{
+    outline: none;
+}

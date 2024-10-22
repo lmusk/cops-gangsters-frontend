@@ -10,7 +10,7 @@ import { AuthModal } from "../../components/AuthModal";
 export default function Home() {
     const context = useContext(GameContext);
     const toggleModal = () => {
-        context?.setAuthorized(!context.authorized);
+        context?.setOpenModal(!context.openModal);
     };
 
     const Sliders = [
@@ -78,7 +78,7 @@ export default function Home() {
                     ))}
                 </div>
             </div>
-            <AuthModal openModal={!context?.authorized || false} toggleModal={toggleModal} />
+            <AuthModal openModal={context?.openModal || false} toggleModal={toggleModal} />
         </div>
     )
 }

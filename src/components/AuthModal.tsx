@@ -1,14 +1,33 @@
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react';
-import { useState } from 'react';
+import { useState, useContext } from 'react';
+import { toast } from 'react-toastify';
+import PhoneInput from 'react-phone-number-input'
+import 'react-phone-number-input/style.css'
+
+import { GameContext } from '../context/gameContext';
+import { register } from '../apis/bettingApis';
 
 export const AuthModal = ({ openModal, toggleModal }: { openModal: boolean, toggleModal: () => void }) => {
-    console.log(openModal);
+    const context = useContext(GameContext);
     const [userName, setUserName] = useState<string>("");
     const [phoneNumber, setPhoneNumber] = useState<string>("");
     const [email, setEmail] = useState<string>("");
 
-    const onRegister = () => {
-
+    const onRegister = async () => {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (userName === '') return toast.error("UserName is required!");
+        if (email !== '' && !emailRegex.test(email)) return toast.error("Invalid Email!");
+        try {
+            const response = await register(context?.walletAddress || '', userName, phoneNumber, email);
+            if (response.status) {
+                toast.success(response.data.message);
+            } else {
+                toast.error(response.message)
+            }
+        } catch (error: any) {
+            console.log(error);
+            toast.error(error.response.data.msg);
+        }
     }
     return (
         <Dialog open={openModal} onClose={toggleModal} className="relative z-10">
@@ -39,7 +58,12 @@ export const AuthModal = ({ openModal, toggleModal }: { openModal: boolean, togg
                                         </div>
                                         <div>
                                             <label>Phone Number</label>
-                                            <input className='border border-black w-full p-2 rounded-md' type='text' onChange={(e) => setPhoneNumber(e.target.value)} value={phoneNumber} />
+                                            <div className='border border-black p-2'>
+                                                <PhoneInput
+                                                    placeholder="Enter phone number"
+                                                    value={phoneNumber}
+                                                    onChange={(value) => setPhoneNumber(value || '')} />
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

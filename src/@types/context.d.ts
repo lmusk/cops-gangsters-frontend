@@ -5,9 +5,11 @@ type GameContext = {
     gangUsers: BettedUserProps[]
     totalAmounts: TotalAmountsProps
     userName: string
+    openModal: boolean
     authorized: boolean
     setWalletAddress: (walletAddress: string) => void
-    setAuthorized: (state: boolean) => void
+    setOpenModal: (state: boolean) => void
+    setAuthorized: (value: boolean) => void
 }
 
 type AuthProviderProps = {

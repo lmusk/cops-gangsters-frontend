@@ -1,3 +1,5 @@
-declare module 'react-animation' {
-    export const AnimateOnChange:any;
+
+declare module 'react-notifications' {
+    export const NotificationContainer:any;
+    export const NotificationManager:any;
 }
