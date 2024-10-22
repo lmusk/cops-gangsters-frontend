@@ -10,7 +10,7 @@ export const GameContext = createContext<GameContext | undefined>(undefined);
 
 export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const [isConnected, setIsConnected] = useState(socket.connected);
-    const [openModal, setOpenModal] = useState<boolean>(true);
+    const [openModal, setOpenModal] = useState<boolean>(false);
     const [authorized, setAuthorized] = useState(false);
     const [walletAddress, setWalletAddress] = useState<string>("");
     const [userName, setUserName] = useState("");
@@ -111,7 +111,8 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
         const response = await getUserInfo(walletAddress);
         if (response.status) {
             setAuthorized(true);
-            setUserName(response.data.user_name);
+            setOpenModal(false);
+            setUserName(response.data.data.username);
         } else {
             setAuthorized(false);
             setOpenModal(true);

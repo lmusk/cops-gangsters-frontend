@@ -13,7 +13,7 @@ const renderTime = ({ remainingTime }: { remainingTime: number }, canBet: boolea
     return (
         <div className="w-full flex items-center flex-col">
             <div className={`text-black text-2xl md:text-4xl font-bold ${remainingTime < 6 && canBet && 'animate-infinite-timer'}`}>{remainingTime} sec</div>
-            <div className="text-black text-2xl md:text-3xl font-bold">Remaining</div>
+            <div className="text-black text-lg sm:text-2xl md:text-3xl font-bold">Remaining</div>
         </div>
     );
 };

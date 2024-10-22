@@ -8,13 +8,13 @@ import { AuthModal } from '../../components/AuthModal';
 
 export default function Trade() {
     const context = useContext(GameContext);
+    const [userHidden, setUserHidden] = useState<boolean>(false);
     const toggleModal = () => {
         context?.setOpenModal(!context.openModal);
     };
 
     const [selectedBetAmount, setSelectedBetAmount] = useState<number>(5);
     useEffect(() => {
-
         getTimeData().then(result => {
             console.log(result.data, 'result')
         })
@@ -37,17 +37,17 @@ export default function Trade() {
     }
 
     return (
-        < div >
-            <div className="flex flex-col relative w-[100vw] sm:w-[96vw] h-[85vh] px-[2vw]">
-                <div className="sm:absolute flex flex-col top-0 left-1/2 sm:-translate-x-1/2 w-full sm:ml-[2vw] sm:w-[54%] h-[88%] xl:h-[90%] 2xl:h-[91]">
-                    <div className="grid grid-cols-2">
-                        <div className="p-3 text-[#f7c365]">
+        < div>
+            <div className="flex flex-col relative w-[100vw] sm:w-[96vw] h-[87vh] sm:h-[85vh] px-[2vw]">
+                <div className="sm:absolute flex flex-col gap-5 top-0 left-1/2 sm:-translate-x-1/2 w-full sm:ml-[2vw] sm:w-[52%] h-[80%] xl:h-[80%] 2xl:h-[80%]">
+                    <div className="grid grid-cols-2 bg-[#F5F5F5]">
+                        <div className="p-3 text-[#f7c365] ">
                             <p className='text-[#b9b9b9] font-bold'>Your Investment</p>
                             <p className='font-bold text-xl md:text-3xl'><span className='text-xl font-bold'>$</span>{selectedBetAmount}</p>
                             <p className='text-[#b4b4b4] font-bold'>Potential Return</p>
                             <p className='font-bold text-xl md:text-3xl'><span className='text-xl font-bold'>$</span>{!context?.totalAmounts || context.totalAmounts.totalCopsAmount === 0 ? 0 : context?.totalAmounts.totalBetAmount / context?.totalAmounts.totalCopsAmount * 95 / 100}</p>
                         </div>
-                        <div className='absolute top-[10px] z-10 bg-[#8f8f8f85] rounded-full left-1/2 -translate-x-1/2'>
+                        <div className='absolute top-[50px] md:top-[10px] z-10 bg-[#8f8f8f85] rounded-full left-1/2 -translate-x-1/2'>
                             <Timer />
                         </div>
                         <div className="p-3 text-[#f7c365] text-right">
@@ -57,65 +57,66 @@ export default function Trade() {
                             <p className='font-bold text-xl md:text-3xl'><span className='text-xl font-bold'>$</span>{!context?.totalAmounts || context.totalAmounts.totalGangAmount === 0 ? 0 : context?.totalAmounts.totalBetAmount / context?.totalAmounts.totalGangAmount * 95 / 100}</p>
                         </div>
                     </div>
-                    <div className='relative h-full rounded-xl'>
+                    <div className='relative h-full bg-[#F5F5F5]'>
 
                     </div>
                 </div>
-                <div className="sm:absolute flex flex-row top-0 justify-center space-x-0 sm:space-x-[54%] w-full sm:h-full">
+                <div className="relative sm:absolute flex flex-row top-3 sm:top-0 justify-center space-x-0 sm:space-x-[54%] w-full sm:h-full">
                     <div className="w-[50%] sm:w-[23%] h-18 bg-[#D9D9D9]">
-                        <div className="p-2 w-full h-full">
+                        <div className="pr-7 pl-2 md:p-2 w-full h-full">
                             <div className="flex flex-col w-full h-full rounded-2xl">
                                 <div className="w-full p-1 ">
                                     <p className="text-black text-center hidden sm:block sm:text-xl md:text-2xl lg:text-3xl font-bold">COPS</p>
-                                    <div className="grid grid-cols-2">
+                                    <div className="flex flex-row-reverse md:flex-row justify-between">
                                         <div className="">
-                                            <p>Total Stake</p>
-                                            <p className="text-black text-xl sm:text-[3vw] font-bold"><span className="text-xl sm:text-4xl mr-2 font-bold">$</span>{context?.totalAmounts.totalCopsAmount}</p>
+                                            <p className='hidden md:block'>Total Stake</p>
+                                            <p className="text-black text-xl sm:text-[2.5vw] font-bold"><span className="text-xl sm:text-4xl mr-2 font-bold">$</span>{context?.totalAmounts.totalCopsAmount}</p>
                                         </div>
-                                        <div className="text-black text-end pr-3">
-                                            <p>players</p>
-                                            <p className="sm:text-2xl">{context?.copsUsers.length}</p>
+                                        <div className="text-black text-end pr-3 items-center flex flex-row md:flex-col gap-2 md:gap-0">
+                                            <p className='font-bold'>players</p>
+                                            <p className="text-lg sm:text-2xl font-bold">{context?.copsUsers.length}</p>
                                         </div>
                                     </div>
                                 </div>
-                                <div className="w-full h-full relative pb-[60px] sm:pb-14 border-t border-black">
-                                    <div className="flex flex-wrap w-full">
+                                <div className="w-full h-full relative pb-20 sm:pb-28 md:border-t md:border-black`">
+                                    <div className={`flex flex-wrap w-full md:h-full overflow-y-auto ${userHidden ? 'w-0' : 'h-[50px]'}`}>
                                         {
                                             context?.copsUsers.map((user: BettedUserProps, index: number) => (
                                                 <div key={index + 'time'} className="flex flex-col w-[16.66%] sm:w-[33.3%] gap-2 p-2 items-center text-center ">
                                                     <div className="bet-icon bg-[#2F40F7]">
                                                         {user.userName.slice(0, 1)}
                                                     </div>
-                                                    <p className=" font-bold hidden sm:block">{user.betAmount}</p>
+                                                    <p className="font-bold hidden sm:block">{user.betAmount}</p>
                                                 </div>
                                             ))
                                         }
                                     </div>
-                                    <button onClick={() => placeBet(true)} className="absolute bottom-3 w-[80%] left-1/2 -translate-x-1/2 bg-[blue] border-b-[15px] border-[#19196452] px-6 py-3 sm:px-7 sm:py-5 text-white text-[15px] xl:text-5xl md:text-2xl rounded-3xl ">
+                                    <button onClick={() => placeBet(true)} className="absolute bottom-3 w-full md:w-[80%] left-1/2 -translate-x-1/2 bg-[blue] border-b-[15px] border-[#19196452] px-6 py-3 sm:px-7 sm:py-5 text-white text-[15px] xl:text-5xl md:text-2xl rounded-3xl ">
                                         COPS
                                     </button>
                                 </div>
                             </div>
                         </div>
                     </div>
+                    <button onClick={() => setUserHidden(!userHidden)} className={`sm:hidden border border-black w-10 h-6 absolute ${userHidden ? 'top-[20%]' : 'top-[40%]'} left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center text-2xl font-bold`}>{userHidden ? '+' : '--'}</button>
                     <div className="w-[50%] sm:w-[23%] h-18 bg-[#D9D9D9]">
-                        <div className="p-2 w-full h-full">
+                        <div className="pl-7 pr-2 md:p-2 w-full h-full">
                             <div className="flex flex-col w-full h-full rounded-2xl">
                                 <div className="w-full p-1">
                                     <p className="text-black text-center hidden sm:block sm:text-xl md:text-2xl lg:text-3xl font-bold">Gansters</p>
                                     <div className="grid grid-cols-2">
                                         <div className="">
-                                            <p>Total Stake</p>
+                                            <p className='hidden md:block'>Total Stake</p>
                                             <p className="text-black text-xl sm:text-[3vw] font-bold"><span className="text-xl sm:text-4xl mr-2 font-bold">$</span>{context?.totalAmounts.totalGangAmount}</p>
                                         </div>
-                                        <div className="text-black text-end pr-3">
-                                            <p>players</p>
-                                            <p className="sm:text-2xl">{context?.gangUsers.length}</p>
+                                        <div className="text-black text-end pr-3 items-center flex md:flex-col gap-2 md:gap-0 justify-center flex-row-reverse">
+                                            <p className='font-bold'>players</p>
+                                            <p className="text-lg sm:text-2xl font-bold">{context?.gangUsers.length}</p>
                                         </div>
                                     </div>
                                 </div>
-                                <div className="w-full h-full relative pb-[60px] sm:pb-14 border-black border-t">
-                                    <div className="flex flex-wrap w-full">
+                                <div className="w-full h-full relative pb-20 sm:pb-28 md:border-black md:border-t">
+                                    <div className="flex flex-wrap w-full overflow-y-auto">
                                         {
                                             context?.gangUsers.map((user, index: number) => (
                                                 <div key={index + 'player'} className="flex flex-col w-[16.66%] sm:w-[33.3%] gap-2 p-2 items-center text-center ">
@@ -128,7 +129,7 @@ export default function Trade() {
                                         }
                                     </div>
 
-                                    <button onClick={() => placeBet(false)} className="absolute bottom-3 w-[80%] left-1/2 -translate-x-1/2 bg-[#bd2d2d] border-b-[15px] border-[#642727] px-6 py-3 sm:px-7 sm:py-5 text-white text-[15px] xl:text-5xl md:text-2xl rounded-3xl ">
+                                    <button onClick={() => placeBet(false)} className="absolute bottom-3 w-full md:w-[80%] left-1/2 -translate-x-1/2 bg-[#bd2d2d] border-b-[15px] border-[#642727] px-6 py-3 sm:px-7 sm:py-5 text-white text-[15px] xl:text-5xl md:text-2xl rounded-3xl ">
                                         Gangster
                                     </button>
                                 </div>
@@ -136,18 +137,21 @@ export default function Trade() {
                         </div>
                     </div>
                 </div>
-                <div className="sm:absolute bottom-0 left-1/2 sm:-translate-x-1/2 w-full sm:ml-[2vw] sm:w-[54%]">
-                    <div className="grid grid-cols-7">
-                        {
-                            [1, 3, 5, 7, 10, 15, 25].map((i) => (
-                                <div key={i} className="p-1 hover:scale-110">
-                                    <button onClick={() => setSelectedBetAmount(i)} className={`bet-amount-btn ${selectedBetAmount === i ? 'bg-[#7fb326] text-white' : 'text-[#7fb326]'} `}>
-                                        <span className='text-base'>$</span>{i}
-                                    </button>
-                                </div>
-                            ))
-                        }
+                <div className='h-[10%] md:h-full flex items-center'>
+                    <div className="sm:absolute bottom-0 left-1/2 sm:-translate-x-1/2 w-full sm:ml-[2vw] sm:w-[52%] flex flex-col items-center bg-[#F5F5F5] gap-5 md:pt-6 px-2">
+                        <div className='text-3xl font-bold hidden md:block'>Bet Size</div>
+                        <div className="grid grid-cols-7 w-full">
+                            {
+                                [1, 3, 5, 7, 10, 15, 25].map((i) => (
+                                    <div key={i} className="p-1 hover:scale-110">
+                                        <button onClick={() => setSelectedBetAmount(i)} className={`bet-amount-btn ${selectedBetAmount === i ? 'bg-[#7fb326] text-white' : 'text-[#7fb326]'} `}>
+                                            <span className='text-base'>$</span>{i}
+                                        </button>
+                                    </div>
+                                ))
+                            }
 
+                        </div>
                     </div>
                 </div>
             </div>

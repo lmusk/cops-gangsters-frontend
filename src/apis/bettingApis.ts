@@ -25,7 +25,7 @@ export const getUserInfo = async (walletAddress: string) => {
 
 export const register = async (walletAddress: string, userName: string, phoneNumber: string, email: string) => {
     try {
-        const response = await api.post('auth/register', { wallet_adress: walletAddress, username: userName, phone_num: phoneNumber, email: email });
+        const response = await api.post('auth/register', { wallet_address: walletAddress, username: userName, phone_num: phoneNumber, email: email });
         return { status: true, data: response.data };
     } catch (error: any) {
         return { status: false, message: error.response.data.msg };
