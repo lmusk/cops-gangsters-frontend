@@ -111,11 +111,11 @@ export default function Trade() {
                         </div>
                         {
                             context?.betResult?.visible && (
-                                <div className='absolute top-0 right-0 left-0 bottom-0 flex flex-row justify-center items-center bg-[#00000033]'>
+                                <div className='absolute -top-12 sm:top-0 right-0 left-0 bottom-0 flex flex-row justify-center items-center sm:bg-[#00000033]'>
                                     <p className='pulsate text-center font-bold text-4xl text-[blue]'>
                                         {context?.betResult?.winner ? "winner" : "loser"}<br />
                                         <div>
-                                            <label>$</label>
+                                            <label className='font-bold text-lg'>$</label>
                                             <CountUp
                                                 start={context?.betResult.totalCopsAmount}
                                                 end={context?.betResult.totalBetAmount}
@@ -167,11 +167,11 @@ export default function Trade() {
                         </div>
                         {
                             context?.betResult?.visible && (
-                                <div className='absolute top-0 right-0 left-0 bottom-0 flex flex-row justify-center items-center bg-[#00000033]'>
+                                <div className='absolute -top-12 sm:top-0 right-0 left-0 bottom-0 flex flex-row justify-center items-center sm:bg-[#00000033]'>
                                     <p className='pulsate text-center font-bold text-4xl text-[red]'>
                                         {context?.betResult?.winner ? "loser" : "winner"}<br />
                                         <div>
-                                            <label>$</label>
+                                            <label className='font-bold text-lg'>$</label>
                                             <CountUp
                                                 start={context?.betResult.totalGangAmount}
                                                 end={0}
