@@ -13,7 +13,7 @@ export default function Header() {
     const isHome = (location.pathname === '/');
 
     return (
-        <div className="w-full px-2 md:px-14 py-5 flex flex-col md:flex-row justify-between items-center relative gap-5">
+        <div className="w-full px-2 md:px-[2vw] py-5 flex flex-col md:flex-row justify-between items-center relative gap-5">
             <div className='flex w-full justify-between'>
                 <div className='w-[140px] sm:w-[200px] md:w-[240px] lg:w-[336px] h-[45px] sm:h-[65px] md:h-[85px] bg-[#D9D9D9] flex items-center justify-center text-3xl'>Logo</div>
                 {!isHome && <Wallet />}

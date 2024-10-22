@@ -8,6 +8,8 @@ export const socket = io(URL);
 
 export const GameContext = createContext<GameContext | undefined>(undefined);
 
+let _totalAmounts: any = {};
+
 export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const [isConnected, setIsConnected] = useState(socket.connected);
     const [openModal, setOpenModal] = useState<boolean>(false);
@@ -20,8 +22,17 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
         remainingTime: 30,
         timer: 0
     });
+
     const [gangUsers, setGangUsers] = useState<BettedUserProps[]>([]);
     const [copsUsers, setCopsUsers] = useState<BettedUserProps[]>([]);
+
+    const [betResult, setBetResult] = useState<BetResultProps>({
+        totalBetAmount: 0,
+        totalCopsAmount: 0,
+        totalGangAmount: 0,
+        visible: false,
+        winner: 0
+    })
     const [totalAmounts, setTotalAmounts] = useState<TotalAmountsProps>({
         totalBetAmount: 0,
         totalCopsAmount: 0,
@@ -91,7 +102,15 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
         socket.on('connect', onConnect);
         socket.on('bet_status', (data) => {
             betStatus({ data })
-        })
+        });
+        socket.on('bet_result', (data) => {
+            setBetResult({
+                ..._totalAmounts,
+                visible: true,
+                winner: data?.winner
+            });
+        });
+
         socket.on('disconnect', onDisconnect);
 
         return () => {
@@ -100,6 +119,10 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
             socket.off('disconnect', onDisconnect);
         };
     }, []);
+
+    useEffect(() => {
+        _totalAmounts = totalAmounts;
+    }, [totalAmounts])
 
     useEffect(() => {
         if (walletAddress && walletAddress !== "") {
@@ -120,7 +143,7 @@ export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     return (
-        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, openModal, authorized, setAuthorized, setWalletAddress, setOpenModal }}>
+        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, betResult, openModal, authorized, setBetResult, setAuthorized, setWalletAddress, setOpenModal }}>
             {children}
         </GameContext.Provider>
     )

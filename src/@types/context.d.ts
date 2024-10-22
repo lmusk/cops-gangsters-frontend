@@ -4,12 +4,14 @@ type GameContext = {
     copsUsers: BettedUserProps[]
     gangUsers: BettedUserProps[]
     totalAmounts: TotalAmountsProps
+    betResult: BetResultProps
     userName: string
     openModal: boolean
     authorized: boolean
     setWalletAddress: (walletAddress: string) => void
     setOpenModal: (state: boolean) => void
     setAuthorized: (value: boolean) => void
+    setBetResult: (value: BetResultProps) => void
 }
 
 type AuthProviderProps = {
@@ -32,4 +34,11 @@ type TotalAmountsProps = {
     totalBetAmount: number,
     totalCopsAmount: number,
     totalGangAmount: number
+}
+type BetResultProps = {
+    totalBetAmount: number,
+    totalCopsAmount: number,
+    totalGangAmount: number,
+    visible: boolean,
+    winner: number
 }
