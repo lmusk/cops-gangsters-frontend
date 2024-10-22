@@ -1,0 +1,125 @@
+import React, { createContext, useState, useEffect } from "react";
+import { io } from 'socket.io-client';
+import { getUserInfo } from "../apis/bettingApis";
+
+const URL = process.env.NODE_ENV === 'production' ? undefined : 'http://192.168.134.33:5000';
+
+export const socket = io(URL);
+
+export const GameContext = createContext<GameContext | undefined>(undefined);
+
+export const GameProvider: React.FC<AuthProviderProps> = ({ children }) => {
+    const [isConnected, setIsConnected] = useState(socket.connected);
+    const [authorized, setAuthorized] = useState<boolean>(true);
+    const [walletAddress, setWalletAddress] = useState<string>("");
+    const [userName, setUserName] = useState("");
+    const [timeController, setTimeController] = useState<TimeControllerProps>({
+        canBet: true,
+        duration: 30,
+        remainingTime: 30,
+        timer: 0
+    });
+    const [gangUsers, setGangUsers] = useState<BettedUserProps[]>([]);
+    const [copsUsers, setCopsUsers] = useState<BettedUserProps[]>([]);
+    const [totalAmounts, setTotalAmounts] = useState<TotalAmountsProps>({
+        totalBetAmount: 0,
+        totalCopsAmount: 0,
+        totalGangAmount: 0
+    })
+
+    useEffect(() => {
+        function onConnect() {
+            console.log("Server Connected!");
+            setIsConnected(true);
+        }
+
+        function onDisconnect() {
+            setIsConnected(false);
+        }
+
+        function betStatus({ data }: any) {
+            if (data.can_bet) {
+                setTimeController((prev) => ({
+                    canBet: true,
+                    duration: 30,
+                    remainingTime: (30000 - data.flowedTime) / 1000,
+                    timer: prev.timer + 1
+                }))
+            } else {
+                setTimeController((prev) => ({
+                    canBet: false,
+                    duration: 5,
+                    remainingTime: (5000 - data.flowedTime) / 1000,
+                    timer: prev.timer + 1
+                }))
+            }
+
+            const _copsUsers: BettedUserProps[] = [];
+            const _gangUsers: BettedUserProps[] = [];
+
+            let _totalBetAmount = 0;
+            let _totalCopsAmount = 0;
+            let _totalGangAmount = 0;
+
+            data.users.map((user: any) => {
+                _totalBetAmount += user.bet_amount;
+                if (user.choice) {
+                    _totalCopsAmount += user.bet_amount;
+                    _copsUsers.push({
+                        betAmount: user.bet_amount,
+                        userName: user.user_name
+                    })
+                } else {
+                    _totalGangAmount += user.bet_amount;
+                    _gangUsers.push({
+                        betAmount: user.bet_amount,
+                        userName: user.user_name
+                    })
+                }
+            })
+
+            setCopsUsers(_copsUsers);
+            setGangUsers(_gangUsers);
+            setTotalAmounts({
+                totalBetAmount: _totalBetAmount,
+                totalCopsAmount: _totalCopsAmount,
+                totalGangAmount: _totalGangAmount
+            })
+        }
+
+        socket.on('connect', onConnect);
+        socket.on('bet_status', (data) => {
+            betStatus({ data })
+        })
+        socket.on('disconnect', onDisconnect);
+
+        return () => {
+            socket.off('connect', onConnect);
+            socket.off('bet_status', betStatus);
+            socket.off('disconnect', onDisconnect);
+        };
+    }, []);
+
+    useEffect(() => {
+        if (walletAddress && walletAddress !== "") {
+            getUserInfomation();
+        }
+    }, [walletAddress])
+
+    const getUserInfomation = async () => {
+        const response = await getUserInfo(walletAddress);
+        console.log(response);
+        if (response.status) {
+            setAuthorized(true);
+            setUserName(response.data.user_name);
+        } else {
+            setAuthorized(false);
+        }
+    }
+
+    return (
+        <GameContext.Provider value={{ walletAddress, userName, timeController, copsUsers, gangUsers, totalAmounts, authorized, setWalletAddress }}>
+            {children}
+        </GameContext.Provider>
+    )
+}

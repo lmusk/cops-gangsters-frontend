@@ -25,7 +25,8 @@ export default {
         },
         timer: {
           "0%": { transform: "scale(1)" },
-          "50%": { transform: "scale(2)" },
+          "35%": { transform: "scale(1.7)" },
+          "70%": { transform: "scale(1)" },
           "100%": { transform: "scale(1)" },
         }
       },

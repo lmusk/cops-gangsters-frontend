@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
-import Trade from './pages/trade';
+import Trade from './pages/Trade';
 import Landing from './Layouts'
 
 const Router: React.FC = () => (
