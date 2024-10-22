@@ -104,7 +104,7 @@ export default function Trade() {
                             <div className="flex flex-col w-full h-full rounded-2xl">
                                 <div className="w-full p-1">
                                     <p className="text-black text-center hidden sm:block sm:text-xl md:text-2xl lg:text-3xl font-bold">Gansters</p>
-                                    <div className="grid grid-cols-2">
+                                    <div className="flex flex-row-reverse md:flex-row justify-between">
                                         <div className="">
                                             <p className='hidden md:block'>Total Stake</p>
                                             <p className="text-black text-xl sm:text-[3vw] font-bold"><span className="text-xl sm:text-4xl mr-2 font-bold">$</span>{context?.totalAmounts.totalGangAmount}</p>
@@ -137,7 +137,7 @@ export default function Trade() {
                         </div>
                     </div>
                 </div>
-                <div className='h-[10%] md:h-full flex items-center'>
+                <div className='h-[10%] md:h-full flex items-end sm:items-center'>
                     <div className="sm:absolute bottom-0 left-1/2 sm:-translate-x-1/2 w-full sm:ml-[2vw] sm:w-[52%] flex flex-col items-center bg-[#F5F5F5] gap-5 md:pt-6 px-2">
                         <div className='text-3xl font-bold hidden md:block'>Bet Size</div>
                         <div className="grid grid-cols-7 w-full">
