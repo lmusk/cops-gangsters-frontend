@@ -38,7 +38,7 @@ export default function Trade() {
 
     return (
         < div>
-            <div className="flex flex-col relative w-[100vw] sm:w-[96vw] h-[87vh] sm:h-[85vh] px-[2vw]">
+            <div className="flex flex-col relative w-[100vw] sm:w-[96vw] h-[87vh] sm:h-[85vh] px-[2vw] justify-between">
                 <div className="sm:absolute flex flex-col gap-5 top-0 left-1/2 sm:-translate-x-1/2 w-full sm:ml-[2vw] sm:w-[52%] h-[80%] xl:h-[80%] 2xl:h-[80%]">
                     <div className="grid grid-cols-2 bg-[#F5F5F5]">
                         <div className="p-3 text-[#f7c365] ">
@@ -61,8 +61,8 @@ export default function Trade() {
 
                     </div>
                 </div>
-                <div className="relative sm:absolute flex flex-row top-3 sm:top-0 justify-center space-x-0 sm:space-x-[54%] w-full sm:h-full">
-                    <div className="w-[50%] sm:w-[23%] h-18 bg-[#D9D9D9]">
+                <div className="relative sm:absolute flex flex-row top-1 sm:top-0 justify-center space-x-0 sm:space-x-[54%] w-full sm:h-full">
+                    <div className="w-[50%] sm:w-[23%] h-18 sm:bg-[#D9D9D9]">
                         <div className="pr-7 pl-2 md:p-2 w-full h-full">
                             <div className="flex flex-col w-full h-full rounded-2xl">
                                 <div className="w-full p-1 ">
@@ -70,7 +70,7 @@ export default function Trade() {
                                     <div className="flex flex-row-reverse md:flex-row justify-between">
                                         <div className="">
                                             <p className='hidden md:block'>Total Stake</p>
-                                            <p className="text-black text-xl sm:text-[2.5vw] font-bold"><span className="text-xl sm:text-4xl mr-2 font-bold">$</span>{context?.totalAmounts.totalCopsAmount}</p>
+                                            <p className="text-black text-xl sm:text-[2.5vw] font-bold"><span className="text-sm sm:text-4xl mr-1 font-bold">$</span>{context?.totalAmounts.totalCopsAmount}</p>
                                         </div>
                                         <div className="text-black text-end pr-3 items-center flex flex-row md:flex-col gap-2 md:gap-0">
                                             <p className='font-bold'>players</p>
@@ -78,7 +78,7 @@ export default function Trade() {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="w-full h-full relative pb-20 sm:pb-28 md:border-black md:border-t">
+                                <div className="w-full h-full relative pb-16 sm:pb-28 md:border-black md:border-t">
                                     <div className={`flex flex-wrap w-full md:h-full overflow-y-auto ${userHidden ? 'w-0' : 'h-[50px]'}`}>
                                         {
                                             context?.copsUsers.map((user: BettedUserProps, index: number) => (
@@ -86,7 +86,7 @@ export default function Trade() {
                                                     <div className="bet-icon bg-[#2F40F7]">
                                                         {user.userName.slice(0, 1)}
                                                     </div>
-                                                    <p className="font-bold hidden sm:block">{user.betAmount}</p>
+                                                    <p className="font-bold hidden sm:block text-2xl">${user.betAmount}</p>
                                                 </div>
                                             ))
                                         }
@@ -99,15 +99,15 @@ export default function Trade() {
                         </div>
                     </div>
                     <button onClick={() => setUserHidden(!userHidden)} className={`sm:hidden border border-black w-10 h-6 absolute ${userHidden ? 'top-[20%]' : 'top-[40%]'} left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center text-2xl font-bold`}>{userHidden ? '+' : '--'}</button>
-                    <div className="w-[50%] sm:w-[23%] h-18 bg-[#D9D9D9]">
+                    <div className="w-[50%] sm:w-[23%] h-18">
                         <div className="pl-7 pr-2 md:p-2 w-full h-full">
                             <div className="flex flex-col w-full h-full rounded-2xl">
-                                <div className="w-full p-1">
+                                <div className="w-full">
                                     <p className="text-black text-center hidden sm:block sm:text-xl md:text-2xl lg:text-3xl font-bold">Gansters</p>
                                     <div className="flex flex-row-reverse md:flex-row justify-between">
                                         <div className="">
                                             <p className='hidden md:block'>Total Stake</p>
-                                            <p className="text-black text-xl sm:text-[3vw] font-bold"><span className="text-xl sm:text-4xl mr-2 font-bold">$</span>{context?.totalAmounts.totalGangAmount}</p>
+                                            <p className="text-black text-xl sm:text-[3vw] font-bold"><span className="text-sm sm:text-4xl mr-1 font-bold">$</span>{context?.totalAmounts.totalGangAmount}</p>
                                         </div>
                                         <div className="text-black text-end pr-3 items-center flex md:flex-col gap-2 md:gap-0 justify-center flex-row-reverse">
                                             <p className='font-bold'>players</p>
@@ -115,7 +115,7 @@ export default function Trade() {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="w-full h-full relative pb-20 sm:pb-28 md:border-black md:border-t">
+                                <div className="w-full h-full relative pb-16 sm:pb-28 md:border-black md:border-t">
                                     <div className="flex flex-wrap w-full overflow-y-auto">
                                         {
                                             context?.gangUsers.map((user, index: number) => (
@@ -123,7 +123,7 @@ export default function Trade() {
                                                     <div className="bet-icon bg-[#F76E2F]">
                                                         {user.userName.slice(0, 1)}
                                                     </div>
-                                                    <p className=" font-bold hidden sm:block">{user.betAmount}</p>
+                                                    <p className=" font-bold hidden sm:block text-2xl">${user.betAmount}</p>
                                                 </div>
                                             ))
                                         }
